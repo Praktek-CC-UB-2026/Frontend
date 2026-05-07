@@ -1,6 +1,6 @@
-# Task Manager - Frontend
+# Task Manager - Frontend (Complete)
 
-Frontend SPA untuk aplikasi Task Manager menggunakan Vue.js 3.
+Frontend SPA untuk aplikasi Task Manager menggunakan Vue.js 3, lengkap dengan konfigurasi Docker.
 
 ## Tech Stack
 
@@ -9,6 +9,7 @@ Frontend SPA untuk aplikasi Task Manager menggunakan Vue.js 3.
 - **Axios** (HTTP Client)
 - **Bootstrap** 5 (via CDN)
 - **Vite** (Build tool)
+- **Docker** (Multi-stage build: Node Alpine → Nginx Alpine)
 
 ## Fitur
 
@@ -18,7 +19,19 @@ Frontend SPA untuk aplikasi Task Manager menggunakan Vue.js 3.
 - Token-based authentication
 - Auto-redirect saat token expired
 
-## Setup
+## Quick Start (Docker)
+
+```bash
+# Build dan jalankan
+docker build -t task-frontend .
+docker run -p 8080:80 task-frontend
+
+# Akses di http://localhost:8080
+```
+
+Atau gunakan `docker-compose.yml` dari Backend repo untuk menjalankan semua service sekaligus.
+
+## Development Mode
 
 ```bash
 # Install dependencies
@@ -49,6 +62,14 @@ Email: test@test.com
 Password: password
 ```
 
+## Docker Files
+
+| File | Keterangan |
+|------|-----------|
+| `Dockerfile` | Multi-stage: Node 20 Alpine (build) → Nginx Alpine (serve) |
+| `.dockerignore` | Exclude node_modules, dist |
+| `nginx.conf` | SPA routing (fallback ke index.html) + static asset caching |
+
 ## Struktur
 
 ```
@@ -66,13 +87,7 @@ src/
 ├── App.vue              # Root component + navbar
 ├── main.js              # Entry point
 └── style.css            # Custom styles
+Dockerfile               # Multi-stage Docker build
+nginx.conf               # Nginx SPA config
+.dockerignore             # Docker build exclusions
 ```
-
-## Tugas: Docker
-
-Buatkan konfigurasi Docker untuk frontend ini:
-
-1. **Dockerfile** — Multi-stage build (Node Alpine → Nginx Alpine)
-2. **nginx.conf** — SPA routing (fallback ke index.html)
-
-> Lihat branch `complete` untuk referensi jawaban.
